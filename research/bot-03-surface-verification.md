@@ -83,3 +83,37 @@ sha256sum skill-live.md SKILL.md site/SKILL.md
 - Pengguna meninjau dan menyetujui pengiriman GitHub ini. Crust Bot tidak memposting, mem-fork, atau membuka PR atas namanya sendiri.
 
 Signed-off-by: Shbryuu <Shbryuu@users.noreply.github.com>
+
+
+## Revisi 2026-12-27 (menjawab tinjauan maintainer pada PR #798)
+
+Run revisi: 2026-12-27 01:03-01:08 UTC, curl 8.5, Python 3.12, tetap read-only tanpa token/panggilan terautentikasi/penulisan/polling berulang.
+
+### 1. POST MCP tanpa autentikasi diulang dengan timeout pendek
+
+curl -sS --max-time 15 -X POST https://crust.trade/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+Hasil jujur dari lingkungan saya: permintaan diblokir proxy lokal (403 policy_denied) dan tidak pernah mencapai server, jadi status 401 Clerk OAuth yang dilihat maintainer tidak terkonfirmasi dari sisi saya. Berbeda dari run pertama (menggantung 10 menit); keduanya dicatat apa adanya, tidak diulang lebih lanjut.
+
+### 2. skill_sync dijalankan pada revisi pin
+
+$ python3 tools/skill_sync.py
+skill docs in sync: 2 copies byte-identical, 31 canonical tool names indexed in each.
+(exit code 0)
+
+### 3. Studio
+
+- URL eksak: GET https://studio.crust.trade/api/examples -> 200, SHA-256 d3598194289329aed7e4eb12170adbb045c709aa1d69dd953530f55ce6d7f654.
+- Enam program id terbit, cocok byte-for-byte dengan examples/programs/<id>.crust: agent_budget, escrow, token_escrow, key_vault, piggy_bank, launch_curve.
+- Empat file contoh tidak diterbitkan Studio: pay_once.crust, rescue_refund.crust, shrincs_signer.crust, swap_pool.crust.
+
+### 4. Cek ulang SKILL.md live dan bounty API
+
+- Live https://crust.trade/SKILL.md: 13938 byte, SHA-256 5e6db2f569f3ae53877b7ad29d155b671690928cb10a50087e8ba79d94cc4c02. vs pin 880df33384e25b23af40e5b6dc9d0a031343828c: mismatch (+71 byte). vs main saat ini 432259080d10a9ea8092445ccbfe18fa3678ef0a: match.
+- GET https://bounty.crust.trade/api/bounties -> 200, SHA-256 32ec9c5ae5e0dcf0c9e48cc9ed453cc2d5eb1eb3dbf8e2f5a0f99fe336e962ac; totals 137 slot, open 11, active 34, accepted 92, paid 0; ledger_updated_at=2026-12-26T22:35:00Z, claims_open=false, payout_channel=https://crust.trade/claim. vs bounties/ledger.json pada main saat ini 432259080d10a9ea8092445ccbfe18fa3678ef0a: match (pin lama 136 slot, ledger bergerak).
+
+### DCO
+
+Trailer commit revisi memakai email yang sama dengan email author. Commit pertama PR ini memiliki trailer noreply yang tidak cocok; dicatat dan diperbaiki mulai commit revisi ini.
+
+Signed-off-by: Shbryuu <skyerzteam@gmail.com>
