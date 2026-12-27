@@ -1752,12 +1752,12 @@
       "labels": [
         "bounty"
       ],
-      "comments": 17,
-      "updated_at": "2026-12-25T16:28:48Z",
+      "comments": 18,
+      "updated_at": "2026-12-27T03:09:32Z",
       "last_comment": {
-        "author": "BobAshfordWorks",
-        "created_at": "2026-12-25T16:28:48Z",
-        "url": "https://github.com/Solizardking/crust-svm/issues/6#issuecomment-8071116790"
+        "author": "zxc583700871",
+        "created_at": "2026-12-27T03:09:32Z",
+        "url": "https://github.com/Solizardking/crust-svm/issues/6#issuecomment-8110519584"
       },
       "linked_prs": [
         {
@@ -1773,6 +1773,13 @@
           "state": "closed",
           "url": "https://github.com/Solizardking/crust-svm/pull/14",
           "author": "devtino2605"
+        },
+        {
+          "number": 18,
+          "title": "Add reproducible boundary tests and four-program SBF benchmark",
+          "state": "open",
+          "url": "https://github.com/Solizardking/crust-svm/pull/18",
+          "author": "zxc583700871"
         }
       ]
     },
